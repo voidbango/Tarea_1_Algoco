@@ -1,0 +1,41 @@
+
+
+Los resultados confirman que la complejidad asintótica es una guía necesaria 
+pero no suficiente para anticipar el rendimiento real. En ordenamiento, los 
+tres algoritmos $O(n \log n)$ dominan a gran escala, destacando 
+\texttt{std::sort} como el más eficiente gracias a su naturaleza híbrida 
+(Introsort) y optimización para el hardware. \textit{QuickSort} con pivote 
+aleatorio logra evadir su peor caso teórico incluso en entradas descendentes.
+En cuanto a multiplicación de matrices, el método \textit{Naive} superó a 
+\textit{Strassen} en todo el rango evaluado ($N \leq 1024$), debido a su 
+mejor localidad de caché y menor overhead de operaciones constantes. 
+La ventaja teórica de Strassen solo se materializa para matrices de mayor 
+dimensión, fuera del rango estudiado. En definitiva, los factores de 
+implementación y arquitectura son determinantes en la práctica.
+
+
+
+\begin{thebibliography}{9}
+
+\bibitem{mergesort}
+GeeksforGeeks.
+\textit{Merge Sort}.
+Disponible en: \url{https://www.geeksforgeeks.org/dsa/merge-sort/}
+
+\bibitem{quicksort}
+GeeksforGeeks.
+\textit{Quick Sort}.
+Disponible en: \url{https://www.geeksforgeeks.org/quick-sort/}
+
+\bibitem{naive}
+HeyCoach.
+\textit{Naive Approach to Matrix Multiplication}.
+Código adaptado de Python a C++.
+Disponible en: \url{https://heycoach.in/blog/naive-approach-to-matrix-multiplication}
+
+\bibitem{strassen}
+GeeksforGeeks.
+\textit{Strassen's Matrix Multiplication}.
+Disponible en: \url{https://www.geeksforgeeks.org/dsa/strassens-matrix-multiplication/}
+
+\end{thebibliography}

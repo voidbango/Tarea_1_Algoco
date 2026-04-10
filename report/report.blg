@@ -1,0 +1,9 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[1] Config.pm:331> INFO - Logfile is 'report.blg'
+[436] biber-MSWIN64:342> INFO - === 
+[653] Biber.pm:421> INFO - Reading 'report.bcf'
+[864] Biber.pm:1002> INFO - Found 0 citekeys in bib section 0
+[903] bbl.pm:676> INFO - Writing 'report.bbl' with encoding 'UTF-8'
+[904] bbl.pm:779> INFO - Output to report.bbl
+[904] Biber.pm:132> WARN - The file 'report.bcf' does not contain any citations!
+[904] Biber.pm:134> INFO - WARNINGS: 1

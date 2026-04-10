@@ -1,0 +1,86 @@
+% --- Inicio de experiment_results.tex ---
+
+En esta sección se presentan y analizan los datos obtenidos durante la parte experimental, comparando los tiempos de ejecución y el uso de recursos de los algoritmos implementados versus a su comportamiento teórico.
+\subsection{Algoritmos de Ordenamiento}Se evaluó el desempeño de \textit{MergeSort}, \textit{QuickSort} y \textit{std::sort}. 
+bajo tres configuraciones de entrada: aleatoria, ascendente y descendente, para tamaños $N \in \{10^1, 10^2, 10^3, 10^4, 10^5, 10^6\}$.
+
+
+\subsubsection{Análisis de Tiempos y Sensibilidad al Input}
+
+Como se observa en la Figura~\ref{fig:sorting_tiempo}, los tres algoritmos 
+presentan un crecimiento consistente con $O(n \log n)$ en el caso aleatorio. 
+\texttt{std::sort} destaca como la opción más eficiente, lo que se explica 
+por ser una implementación híbrida (Introsort) optimizada a nivel de hardware 
+que combina \textit{QuickSort}, \textit{HeapSort} y \textit{Insertion Sort} 
+según el contexto.
+
+En el caso ascendente (Figura~\ref{fig:sorting_sensibilidad}), \texttt{std::sort} y 
+\textit{QuickSort} mantienen tiempos similares al caso aleatorio, mientras 
+que \textit{MergeSort} no presenta mejora significativa al estar ordenado, 
+dado que su estructura de división no aprovecha el orden previo.
+
+En el caso descendente, \textit{QuickSort} mantiene un rendimiento estable 
+gracias al uso de pivote aleatorio, evitando su peor caso teórico de $O(n^2)$. 
+Esto se confirma en la Figura~\ref{fig:sorting_sensibilidad}, donde ninguno de los tres 
+algoritmos muestra una degradación muy notable.
+
+
+% --- GRÁFICOS DE TIEMPO ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{grafico_tiempo_vs_n.png}
+    \caption{Comparación de algoritmos en arreglos aleatorios.}
+    \label{fig:sorting_tiempo}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{grafico_tipo_input.png}
+    \caption{Rendimiento en casos aleatorios vs. ordenados.}
+    \label{fig:sorting_sensibilidad}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{grafico_memoria.png}
+    \caption{Consumo de memoria RAM según el tamaño del arreglo de entrada.}
+    \label{fig:sorting_memoria}
+\end{figure}
+
+\subsubsection{Análisis de Memoria}
+Para entender el uso de recursos, se midió el consumo de la memoria RAM durante la ejecución de los algoritmos. A partir de lo observado en la Figura 3, se presentan los siguientes puntos:
+\begin{itemize}
+    \item \textbf{Comportamiento Uniforme:} Contrario a la expectativa de diferencias marcadas por estructuras auxiliares, los tres algoritmos (\textit{MergeSort}, \textit{QuickSort} y \textit{STL\_Sort}) presentan un consumo de memoria RAM casi idéntico en todo el rango evaluado.
+    \item \textbf{Dominancia del Dataset:} La superposición de las líneas sugiere que para los tamaños estudiados, la huella de memoria está dominada por el almacenamiento del arreglo en la RAM y la gestión del proceso por el sistema operativo, más que por la sobrecarga interna de cada algoritmo.
+\end{itemize}
+
+\vspace{1cm}
+
+\subsection{Multiplicación de Matrices}
+Para el producto de matrices, comparamos el método \textit{Naive} ($O(n^3)$) con el de \textit{Strassen} ($O(n^{2.81})$). Aunque en el papel Strassen debería ser más rápido, los datos muestran una realidad distinta para los tamaños que probamos.
+
+% --- GRÁFICOS DE MATRICES ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{grafico_matrices_tiempo.png}
+    \caption{Comparación directa de tiempos: Naive vs. Strassen.}
+    \label{fig:matrices_tiempo}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{grafico_matrices_speedup.png}
+    \caption{Razón de tiempos (Strassen/Naive) según la dimensión $N$.}
+    \label{fig:matrices_speedup}
+\end{figure}
+
+\textbf{Análisis de resultados:}
+Como se observa en la Figura \ref{fig:matrices_tiempo}, el método \textit{Naive} resultó ser más eficiente que Strassen en todo el rango evaluado (hasta $N=1024$). Aunque la Figura \ref{fig:matrices_speedup} muestra que la brecha de tiempo se va achicando a medida que las matrices crecen, Strassen no logra alcanzar el "punto de cruce" donde la teória se hace real.
+
+Esto sucede principalmente por tres razones técnicas:
+\begin{itemize}
+    \item \textbf{Localidad de Memoria:} El algoritmo \textit{Naive} es muy simple y amigable con la memoria caché del procesador. En cambio, Strassen separa constantemente los datos en submatrices, lo que provoca que el procesador pierda tiempo buscando datos en la RAM en lugar de tenerlos listos en la caché.
+    \item \textbf{Gestión de Temporales:} La implementación base de Strassen requiere crear muchas matrices temporales en cada nivel de recursión, lo que aumenta tanto el tiempo de ejecución como el uso de memoria \textit{heap}.
+\end{itemize}
+

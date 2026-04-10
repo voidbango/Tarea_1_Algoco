@@ -1,0 +1,31 @@
+\subsection{Introducción}
+  El análisis asintótico permite anticipar el comportamiento de un algoritmo, 
+pero factores como la localidad de memoria y las optimizaciones del compilador 
+pueden alterar significativamente el rendimiento real. Este reporte estudia 
+experimentalmente tres algoritmos de ordenamiento (\textit{MergeSort}, 
+\textit{QuickSort} y \texttt{std::sort}) y dos de multiplicación de matrices 
+(\textit{Naive} y \textit{Strassen}), contrastando 
+su comportamiento real con su complejidad teórica.
+\vspace{1cm}
+
+\begin{table}[H]
+    \centering
+    \caption{Entorno experimental.}
+    \label{tab:entorno}
+    \begin{tabular}{ll}
+        \hline
+        \textbf{Componente} & \textbf{Especificación} \\ \hline
+        CPU            & [Intel Core i5-1135G7 @ 2.40GHz] \\
+        RAM            & [8 GB] \\
+        Almacenamiento & [SSD 264 GB] \\
+        SO             & [Windows 11 Home] \\
+        Compilador     & [g++ 10.3.0 (TDM-GCC)] \\
+        Herramientas   & [Python 3.12.3, VS Code] \\ \hline
+    \end{tabular}
+\end{table}
+
+
+Se utilizaron los conjuntos de datos proporcionados con la tarea, estos son arreglos de diversos tamaños ($N$) 
+con tres configuraciones iniciales: aleatorio, ascendente y descendente. Para la multiplicación de matrices, se emplearon 
+matrices cuadradas de orden $N \times N$, donde $N$ es una potencia de dos.
+\vspace{1cm}
